@@ -6,6 +6,13 @@ The StratoCyberLab runs using docker and docker-compose. To install Docker on Ub
 :~$ docker --version
 ```
 
+Git is the next requirement. To install Git on Ubuntu, check the [Git Installation Guide](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). 
+```bash
+:~$ # Check git is installed
+:~$ git --version
+```
+
+
 ## Clone the repository
 
 To get started, clone the repository to your favourite destination:

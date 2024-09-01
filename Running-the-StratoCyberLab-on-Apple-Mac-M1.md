@@ -6,6 +6,12 @@ The StratoCyberLab runs using docker and docker-compose. To install Docker on Ma
 :~$ docker --version
 ```
 
+Git is the next requirement. To install Git on Mac M1, check the [Git Installation Guide](https://git-scm.com/download/mac). 
+```bash
+:~$ # Check git is installed
+:~$ git --version
+```
+
 ## Clone the repository
 
 To get started, clone the repository to your favourite destination:

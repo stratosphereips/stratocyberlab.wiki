@@ -14,7 +14,7 @@ If you already have the StratoCyberLab up and running, follow the next steps to 
 :~$ docker compose build
 :~$ 
 :~$ # Let's start (or restart) the StratoCyberLab making sure it uses the latest images
-:~$ docker compose up -d --force-recreate
+:~$ docker compose up -d --build --force-recreate
 ```
 
 ## How do I know if I'm on the last version of the StratoCyberLab?

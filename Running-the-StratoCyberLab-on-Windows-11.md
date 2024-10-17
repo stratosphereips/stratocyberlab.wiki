@@ -12,6 +12,13 @@ C:\Users\YourUsername> # Check git is installed
 C:\Users\YourUsername> git --version
 ```
 
+## Configure Git to handle well line terminators
+
+```bash
+C:\Users\YourUsername> git config --global core.autocrlf false
+C:\Users\YourUsername> git config --global core.eol lf
+```
+
 ## Clone the repository
 
 To get started, clone the repository to your favourite destination:

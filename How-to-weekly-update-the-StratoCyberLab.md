@@ -16,12 +16,4 @@ If you already have the StratoCyberLab up and running, follow the next steps to 
 
 ## How do I know if I'm on the last version of the StratoCyberLab?
 
-To know if you are in the last version of the StratoCyberLab check that you have the last local commit ID matches what you see on the web.
-
-To know the latest commit ID locally, execute the following command: `git show --oneline -s`
-
-The output will be something like the image shown below:
-<img width="915" alt="image" src="https://github.com/user-attachments/assets/c08585fa-bfd3-4160-83df-9d751a9e0e77">
-
-The ID on the left should match the last ID on the GitHub repository:
-<img width="921" alt="image" src="https://github.com/user-attachments/assets/dcd3cb1d-9704-49c0-8bba-982c90eae2e2">
+To know if you are in the last version of the StratoCyberLab check the top right corner of the dashboard in the UI. If the component is red, click on it and follow the instructions to update.

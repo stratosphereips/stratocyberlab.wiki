@@ -10,9 +10,6 @@ If you already have the StratoCyberLab up and running, follow the next steps to 
 :~$ # Let's pull the latest changes from the StratoCyberLab GitHub repository
 :~$ git pull
 :~$ 
-:~$ # Let's use the latest code to build the new docker images
-:~$ docker compose build
-:~$ 
 :~$ # Let's start (or restart) the StratoCyberLab making sure it uses the latest images
 :~$ docker compose up -d --build --force-recreate
 ```

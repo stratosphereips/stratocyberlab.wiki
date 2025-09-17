@@ -35,7 +35,15 @@ There are three components of the StratoCyberLab:
 2. LLM Assistant: uses ollama docker image to assist in resolving the challenges and exercises
 3. Dashboard: web app to manage the challenges, access the hacklab through WebSSH, and load the LLM Assistant
 
-Overall, make sure you have around 8-10GB of free space (3GB of docker images, and 5GB of LLM model):
+Overall, make sure you have around 8-10GB of free space (3GB of docker images, and 5GB of LLM model).
+
+Before doing the following steps make sure the Docker engine/daemon is running. You need to open the Docker Desktop application (.exe) and run the engine.
+Or execute the following command in the Windows PowerShell:
+```bash
+& 'C:\Program Files\Docker\Docker\Docker Desktop.exe'
+```
+
+Build the Images:
 ```bash
 C:\Users\YourUsername> # Build the docker images
 C:\Users\YourUsername> docker compose build

@@ -16,4 +16,4 @@ If you already have the StratoCyberLab up and running, follow the next steps to 
 
 ## How do I know if I'm on the last version of the StratoCyberLab?
 
-To know if you are in the last version of the StratoCyberLab check the top right corner of the dashboard in the UI. If the component is red, click on it and follow the instructions to update.
+To know if you are in the last version of the StratoCyberLab, check the top right corner of the dashboard in the UI. If the component is red, click on it and follow the instructions to update.

@@ -1,5 +1,5 @@
 ## Requirements
-The StratoCyberLab runs using docker and docker-compose. To install Docker on Ubuntu, follow the latest instructions at the [Docker Official Page](https://docs.docker.com/desktop/install/ubuntu/).
+The StratoCyberLab runs using docker and docker-compose. To install Docker on Linux, follow the latest instructions at the [Docker Official Page](https://docs.docker.com/engine/install/).
 
 ```bash
 :~$ # Check that the docker version is >20.10

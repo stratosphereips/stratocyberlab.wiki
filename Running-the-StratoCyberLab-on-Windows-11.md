@@ -45,14 +45,14 @@ Or execute the following command in the Windows PowerShell:
 
 Build the Images:
 ```bash
-C:\Users\YourUsername> # Build the docker images
-C:\Users\YourUsername> docker compose build
-C:\Users\YourUsername> 
-C:\Users\YourUsername> # Download the external docker images
-C:\Users\YourUsername> docker compose pull
-C:\Users\YourUsername> 
-C:\Users\YourUsername> # Check images were build. Output is only an example and can differ.
-C:\Users\YourUsername> docker image ls
+C:\Users\YourUsername\stratocyberlab> # Build the docker images
+C:\Users\YourUsername\stratocyberlab> docker compose build
+C:\Users\YourUsername\stratocyberlab> 
+C:\Users\YourUsername\stratocyberlab> # Download the external docker images
+C:\Users\YourUsername\stratocyberlab> docker compose pull
+C:\Users\YourUsername\stratocyberlab> 
+C:\Users\YourUsername\stratocyberlab> # Check images were build. Output is only an example and can differ.
+C:\Users\YourUsername\stratocyberlab> docker image ls
 REPOSITORY                 TAG       IMAGE ID       CREATED         SIZE
 stratocyberlab-dashboard            latest    86b3c28ae4d2   9 minutes ago    654MB
 stratocyberlab-hackerlab            latest    6dfe4273dacf   10 minutes ago   266MB
@@ -64,7 +64,7 @@ ollama/ollama                       latest    0f2f3f67bca4   19 hours ago     1.
 We use docker compose to start the containers:
 
 ```bash
-C:\Users\YourUsername> docker compose up
+C:\Users\YourUsername\stratocyberlab> docker compose up
 ```
 
 When the dockers are up, a banner should be shown on the terminal:

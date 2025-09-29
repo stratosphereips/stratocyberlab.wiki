@@ -1,187 +1,245 @@
-# Common Issues & Fixes
 
-> This page collects the most frequent problems students hit when installing or running the local SCL cyber range, plus short, beginner-friendly fixes.
 
----
+## "Configuration files not provided"
 
-## 🧭 Quick Start (Windows, macOS, Linux) {#quick-start}
+**Typical errors students see**
+- `configuration files not provided`
+- `Can't find a suitable configuration file in this directory or any parent`
 
-**The 3 commands you need after installing Docker and Git:**
-```bash
-git clone https://github.com/stratosphereips/stratocyberlab.git
-cd stratocyberlab
-docker compose up
-```
+**What it means**
+- You ran Docker commands **outside** the project folder.
 
-> Tip (Windows): You **don’t** need to install an extra Ubuntu in WSL unless you choose the Linux/WSL path specifically. If you use Docker Desktop on Windows, just follow the Windows guide.
-
----
-
-## ❗ “Configuration files not provided” right after clone {#config-files-not-provided}
-
-This almost always means you ran Docker from the **wrong folder**. Run:
-```bash
-cd stratocyberlab
-```
-Then retry your compose command.
+**Fix**
+- Change to the project directory first:
+  ```bash
+  cd stratocyberlab
+  docker compose up
+  ```
 
 ---
 
-## 🐳 Docker Desktop error / Engine not running {#engine-not-running}
+## Docker engine not running
 
-If `docker compose ...` fails with messages about the engine/API (e.g., `500 Internal Server Error ... _ping`), do this:
+**Typical errors students see**
+- `500 Internal Server Error ... _ping`
+- `error during connect`
+- `Cannot connect to the Docker daemon`
+- `This error may indicate that the docker daemon is not running.`
 
-1. **Restart Docker Desktop** (give it a minute to fully start).
-2. Verify Docker works independently:
-   ```bash
-   docker run hello-world
-   ```
-   You should see “Hello from Docker!” if the local Docker install is healthy.
-
----
-
-## 🔁 Hackerlab container keeps restarting or “dies” {#hackerlab-restarting}
-
-### Most common root cause on Windows: **line endings (CRLF vs LF)**
-Windows Git can convert line endings to CRLF, which breaks startup scripts inside containers (e.g., `exec /root/.start-container.sh: no such file or directory` or exit code **255** during copy). The fix:
-
-1. **Set Git to use LF**:
-   ```bash
-   git config --global core.autocrlf false
-   git config --global core.eol lf
-   ```
-2. **Delete your cloned folder and re-clone** the repo (this is necessary so files are checked out with LF).
-3. Rebuild and start:
-   ```bash
-   docker compose build
-   docker compose up
-   ```
-
-> Symptoms you might see:
-> - `exec /root/.start-container.sh: no such file or directory` (almost always line endings on Windows).
-> - Exit code **255** on file copy during build/run on Windows.
-
-If the container still loops after fixing line endings, try forcing a clean rebuild:
-```bash
-docker compose up --build --force-recreate
-```
-
----
-
-## 🧷 “pull access denied” for `scl-dashboard` or similar {#pull-access-denied}
-
-Seeing `Warning pull access denied ... repository does not exist` during `docker compose pull` is **expected** for images we build locally. You can ignore it and continue with `docker compose up`.
-
-If your antivirus blocks package downloads (e.g., Avast flagging `deb.debian.org`), whitelist it or temporarily pause the AV during the build.
-
----
-
-## 🌐 Dashboard error: “No such file or directory: ‘/challenges’” {#missing-challenges}
-
-If logs for **scl-dashboard** mention:
-```
-FileNotFoundError: [Errno 2] No such file or directory: '/challenges'
-```
-it means the dashboard doesn’t see the **/challenges** directory (a volume mount). Rebuild the affected services and start them again:
-```bash
-docker compose build hackerlab dashboard
-docker compose up
-```
-
----
-
-## 🔌 Port already in use (e.g., port 2223) {#port-conflict}
-
-If a container refuses to start and logs/hints suggest a port is busy, stop the program that’s using the port and retry. One common case is a local process occupying **2223**, which SCL needs.
-
----
-
-## 🧪 How to check container status & logs {#check-logs}
-
-If something “looks stuck,” verifying the logs usually points to the root cause:
-
-```bash
-docker container ps -a        # list containers
-docker logs <container-name>  # show logs
-```
-
-You can also sanity-check in a browser: open **http://127.0.0.1:80** (when running) to see if the dashboard responds.
-
----
-
-## 🪟 Windows vs. WSL vs. Linux vs. macOS — what should I use? {#which-os}
-
-- **Windows (simplest path)**: Install **Docker Desktop** and follow the **Windows 11** wiki. You **do not** need to also install Ubuntu in WSL unless you intentionally choose the Linux/WSL route.
-- **WSL route**: If you prefer WSL/Linux tooling, then follow the **Linux** wiki guide instead of the Windows one. Don’t mix steps.
-- **macOS (Apple Silicon OK)**: Docker Desktop on macOS works; if containers stop “gracefully” immediately, check logs as above.
-
----
-
-## 🧩 “docker compose” not found (Linux/Kali) {#compose-missing}
-
-On modern Docker, **Compose v2** is included as the `docker compose` subcommand. If your distro is older (common on Kali), you may need to install the Compose plugin or update Docker.
-
----
-
-## 🧰 Do I need a Kali VM / .ova / .vdi? {#no-vm-needed}
-
-No. SCL **does not** ship virtual machines (`.ova`, `.vdi`). Everything runs via Docker. You only need Docker + Git.
-
----
-
-## 🛰️ Do remote students need external network access? {#remote-access}
-
-No extra external access is required beyond running SCL locally. The **Hackerlab** container is your “source machine” for challenges; use **Open terminal in the lab** (SSH into the container) and look for the test flag inside the container.
-
----
-
-## 🧹 When in doubt, clean & rebuild {#clean-rebuild}
-
-If you changed line endings or suspect a stale build, a full clean often helps:
-
-1. Stop and remove containers/images (from Docker Desktop or CLI).
-2. Re-clone the repo after fixing Git line endings (Windows).
-3. Rebuild without cache:
-   ```bash
-   docker compose build --no-cache
-   docker compose up
-   ```
-
----
-
-## 🧑‍💻 Beginner tips & common pitfalls {#beginner-tips}
-
-- Always **run commands from the project folder** (`cd stratocyberlab`). Skipping this triggers confusing “config not provided” errors.
-- Don’t mix **Windows** and **Linux/WSL** instructions. Pick one path and stick to that wiki.
-- On Windows, fix **Git line endings** first, then **re-clone** before rebuilding.
-- If Docker seems broken, test with:
+**Fix**
+- Restart **Docker Desktop** and wait until it shows “Running”.
+- Test Docker itself:
   ```bash
   docker run hello-world
   ```
-  to separate “Docker is broken” vs. “SCL setup problem.”
+  - If this fails, repair or reinstall Docker Desktop.
+- Then retry:
+  ```bash
+  docker compose up
+  ```
 
 ---
 
-## 🆘 Still stuck? {#help}
+## Container restarts or exits immediately (Windows line endings)
 
-- Re-read the OS-specific wiki page you’re following and compare each step to your logs.
-- When asking for help, include:
-  - OS (Windows/macOS/Linux), CPU (Intel/AMD/Apple Silicon), Docker version  
-  - Exact command you ran and **full** error text/log  
-  - A screenshot of Docker Desktop **containers** view
+**Typical errors students see**
+- `exec /root/.start-container.sh: no such file or directory`
+- `standard_init_linux.go: exec user process caused: no such file or directory`
+- `bash\r: bad interpreter: No such file or directory`
+- During build/copy: exit code `255`
+
+**Cause**
+- Git on Windows converted LF → CRLF, breaking shell scripts inside containers.
+
+**Fix (do all steps)**
+- Configure Git for LF only:
+  ```bash
+  git config --global core.autocrlf false
+  git config --global core.eol lf
+  ```
+- Delete your local clone of the repository.
+- Re-clone the repo so files are checked out with LF:
+  ```bash
+  git clone https://github.com/stratosphereips/stratocyberlab.git
+  cd stratocyberlab
+  ```
+- Rebuild and start:
+  ```bash
+  docker compose build
+  docker compose up
+  ```
+- Still looping? Force a clean rebuild:
+  ```bash
+  docker compose up --build --force-recreate
+  ```
 
 ---
 
-### Link students directly to a fix
+## "pull access denied" when pulling images
 
-- Engine not running → `#engine-not-running`  
-- Windows line endings / “start-container.sh: no such file or directory” → `#hackerlab-restarting`  
-- “pull access denied” during `compose pull` → `#pull-access-denied`  
-- Missing `/challenges` in dashboard logs → `#missing-challenges`  
-- Compose not found on Kali → `#compose-missing`  
-- Windows vs WSL confusion → `#which-os`  
-- Need clean rebuild → `#clean-rebuild`
+**Typical errors students see**
+- `pull access denied, repository does not exist or may require 'docker login'`
+- `Warning: pull access denied for scl-dashboard, repository does not exist`
+
+**What it means**
+- Some images are built **locally** by Compose. The warning is expected.
+
+**Fix**
+- Continue with:
+  ```bash
+  docker compose up
+  ```
+- If antivirus/firewall blocks downloads (e.g., `deb.debian.org`), temporarily allowlist it or pause AV during the build.
 
 ---
 
-**Thank you to everyone who shared fixes and screenshots in the `scl-troubleshooting` channel — this page distills those solutions so the next student can get hacking faster.**
+## Dashboard cannot find /challenges
+
+**Typical errors students see**
+- `FileNotFoundError: [Errno 2] No such file or directory: '/challenges'`
+
+**Cause**
+- The dashboard can’t see the mounted `/challenges` directory.
+
+**Fix**
+- Rebuild the related services and start them again:
+  ```bash
+  docker compose build hackerlab dashboard
+  docker compose up
+  ```
+
+---
+
+## Port already in use
+
+**Typical errors students see**
+- `Bind for 0.0.0.0:2223 failed: port is already allocated`
+- `Error starting userland proxy: listen tcp 0.0.0.0:2223: bind: address already in use`
+
+**Fix**
+- Identify and stop the process using the port.
+  - Windows (PowerShell):
+    ```powershell
+    netstat -ano | findstr :2223
+    taskkill /PID <pid> /F
+    ```
+  - macOS/Linux:
+    ```bash
+    lsof -i :2223
+    kill -9 <pid>
+    ```
+- Retry:
+  ```bash
+  docker compose up
+  ```
+
+---
+
+## How to check container status and logs
+
+**Useful commands**
+- List containers:
+  ```bash
+  docker container ps -a
+  ```
+- Show logs (replace with actual container name):
+  ```bash
+  docker logs <container-name>
+  ```
+- Quick sanity check in a browser (when running):
+  - Open: `http://127.0.0.1:80`
+
+---
+
+## Windows vs WSL vs Linux vs macOS
+
+**Guidance**
+- **Windows (simplest):** Install **Docker Desktop** and follow the Windows instructions. Do not also set up WSL unless you want the Linux route.
+- **WSL route:** If you prefer Linux tooling, follow the **Linux** instructions from start to finish. Do not mix with Windows steps.
+- **macOS (Intel/Apple Silicon):** Docker Desktop works. If containers stop immediately, check logs (see previous section).
+
+---
+
+## "docker compose" not found
+
+**Typical errors students see**
+- `docker: 'compose' is not a docker command.`
+- `docker: 'compose' is not in the docker CLI.`
+- `docker-compose: command not found`
+
+**What it means**
+- Your Docker installation is old or missing the Compose v2 plugin.
+
+**Fix**
+- Update Docker to a recent version that includes Compose v2 (subcommand `docker compose`).
+- Or install the Compose plugin for your distribution.
+- After updating, retry:
+  ```bash
+  docker compose version
+  docker compose up
+  ```
+
+---
+
+## Do I need a VM (.ova/.vdi)?
+
+**Clarification**
+- No. SCL does not provide `.ova` or `.vdi` images.
+- Everything runs via **Docker**. You only need **Docker** and **Git**.
+
+---
+
+## Remote students and networking
+
+**Clarification**
+- No special external network access is required.
+- The **Hackerlab** container is your source machine for challenges.
+- Use the provided terminal/SSH into the container and look for the test flag inside the container.
+
+---
+
+## Clean rebuild when things get weird
+
+**When to use**
+- You changed line endings settings.
+- You suspect stale layers or misbuilt images.
+
+**Steps**
+```bash
+# stop and remove containers/images (use Docker Desktop or CLI)
+docker compose down --volumes
+docker system prune -af
+
+# optional: delete and re-clone after fixing Git line endings on Windows
+rm -rf stratocyberlab
+git clone https://github.com/stratosphereips/stratocyberlab.git
+cd stratocyberlab
+
+# rebuild fresh
+docker compose build --no-cache
+docker compose up
+```
+
+---
+
+## Beginner tips and common pitfalls
+
+- Always run commands **from the project folder**:
+  ```bash
+  cd stratocyberlab
+  ```
+- Do **not** mix Windows and Linux/WSL instructions. Pick one path and stick to it.
+- On Windows, **fix Git line endings first**, then **re-clone**, then rebuild.
+- To separate “Docker is broken” from “SCL setup issue”, run:
+  ```bash
+  docker run hello-world
+  ```
+
+---
+
+## What to include when asking for help
+
+- Operating system (Windows/macOS/Linux) and CPU (Intel/AMD/Apple Silicon).
+- Docker Desktop version and `docker compose version`.
+- Exact command you ran and the **full error message** (copy/paste).
+- Screenshot of Docker Desktop “Containers” view.

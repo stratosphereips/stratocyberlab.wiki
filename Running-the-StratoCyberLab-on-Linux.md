@@ -22,30 +22,6 @@ To get started, clone the repository to your favourite destination:
 :~$ cd stratocyberlab
 ``` 
 
-## Build and Pull the Docker images
-
-There are three components of the StratoCyberLab:
-1. HackLab: docker image with the tools to run tools and solve the challenges
-2. LLM Assistant: uses ollama docker image to assist in resolving the challenges and exercises
-3. Dashboard: web app to manage the challenges, access the hacklab through WebSSH, and load the LLM Assistant
-
-Overall, make sure you have around 4GB of free space (and optionally at-least 2GB for the local LLM model depending on your choice).
-
-```bash
-:~/stratocyberlab$ # Build the docker images
-:~/stratocyberlab$ docker compose build
-:~/stratocyberlab$ 
-:~/stratocyberlab$ # Download the external docker images
-:~/stratocyberlab$ docker compose pull
-:~/stratocyberlab$ 
-:~/stratocyberlab$ # Check images were build. Output is only an example and can differ.
-:~/stratocyberlab$ docker image ls
-REPOSITORY                 TAG       IMAGE ID       CREATED         SIZE
-stratocyberlab-dashboard            latest    86b3c28ae4d2   9 minutes ago    654MB
-stratocyberlab-hackerlab            latest    6dfe4273dacf   10 minutes ago   266MB
-ollama/ollama                       latest    0f2f3f67bca4   19 hours ago     1.98GB
-```
-
 ## Start the StratoCyberLab
 
 We use docker compose to start the containers:
